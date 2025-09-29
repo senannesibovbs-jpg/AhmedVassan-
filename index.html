@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AhmedVassan - Şirniyyatlar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #F5F5DC 50%, #87CEEB 100%);
+            min-height: 100vh;
+            padding-bottom: 100px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .falling-emojis {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                transform: translateX(50px) rotate(360deg);
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, #4682B4, #5A9FCC);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 40px;
+            line-height: 1;
+        }
+
+        h1 {
+            color: white;
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hamburger {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1000;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 4px;
+            background: white;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        .menu {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #4682B4, #2C5F7F);
+            padding: 80px 30px 30px;
+            transition: 0.3s;
+            box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .menu.active {
+            right: 0;
+        }
+
+        .menu-info {
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .menu-info h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid white;
+            padding-bottom: 10px;
+        }
+
+        .menu-info p {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .menu-info a {
+            color: #FFD700;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .catalog-title {
+            text-align: center;
+            font-size: 32px;
+            color: #2C5F7F;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: 3px solid #4682B4;
+        }
+
+        .product-emoji {
+            font-size: 120px;
+            text-align: center;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2C5F7F;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #DAA520;
+            font-weight: bold;
+        }
+
+        .product-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #F0F0F0;
+            padding: 8px 12px;
+            border-radius: 25px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: #4682B4;
+            color: white;
+            font-size: 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: #2C5F7F;
+        }
+
+        .qty-display {
+            font-size: 18px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+            color: #2C5F7F;
+        }
+
+        .total-price {
+            font-size: 16px;
+            color: #D2691E;
+            font-weight: bold;
+        }
+
+        .order-button {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #DAA520, #FFD700);
+            color: #2C5F7F;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .order-button:hover {
+            transform: translateX(-50%) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 998;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+
+            .product-name {
+                font-size: 18px;
+            }
+
+            .catalog-title {
+                font-size: 28px;
+            }
+
+            .product-emoji {
+                font-size: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="falling-emojis" id="fallingEmojis"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">🌾</div>
+            <h1>AhmedVassan 🌾</h1>
+        </div>
+        
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="menu" id="menu">
+        <div class="menu-info">
+            <h3>AhmedVassan</h3>
+            <p>Sərfəli və keyfiyyətli şirniyyatların ünvanı</p>
+        </div>
+        <div class="menu-info">
+            <h3>İş Birliyi Üçün</h3>
+            <p><a href="mailto:AhmedVassan@gmail.com">AhmedVassan@gmail.com</a></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="catalog-title">Kataloq</h2>
+
+        <div class="product-card">
+            <span class="product-emoji">🥯</span>
+            <div class="product-header">
+                <div class="product-name">Məktəbli bulkusu</div>
+                <div class="product-price">0.40 AZN</div>
+            </div>
+            <div class="product-controls">
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(0, -1)">−</button>
+                    <div class="qty-display" id="qty-0">0</div>
+                    <button class="qty-btn" onclick="changeQty(0, 1)">+</button>
+                </div>
+                <div class="total-price" id="total-0">0.00 AZN</div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-emoji">🥐</span>
+            <div class="product-header">
+                <div class="product-name">Kruvassan</div>
+                <div class="product-price">0.50 AZN</div>
+            </div>
+            <div class="product-controls">
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(1, -1)">−</button>
+                    <div class="qty-display" id="qty-1">0</div>
+                    <button class="qty-btn" onclick="changeQty(1, 1)">+</button>
+                </div>
+                <div class="total-price" id="total-1">0.00 AZN</div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-emoji">🥟</span>
+            <div class="product-header">
+                <div class="product-name">Kətə</div>
+                <div class="product-price">0.50 AZN</div>
+            </div>
+            <div class="product-controls">
+                <div class="quantity-control">
+                    <button class="qty-btn" onclick="changeQty(2, -1)">−</button>
+                    <div class="qty-display" id="qty-2">0</div>
+                    <button class="qty-btn" onclick="changeQty(2, 1)">+</button>
+                </div>
+                <div class="total-price" id="total-2">0.00 AZN</div>
+            </div>
+        </div>
+    </div>
+
+    <button class="order-button" onclick="placeOrder()">Seçib Al</button>
+
+    <script>
+        const products = [
+            { name: 'Məktəbli bulkusu', price: 0.40, qty: 0 },
+            { name: 'Kruvassan', price: 0.50, qty: 0 },
+            { name: 'Kətə', price: 0.50, qty: 0 }
+        ];
+
+        const hamburger = document.getElementById('hamburger');
+        const menu = document.getElementById('menu');
+        const overlay = document.getElementById('overlay');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            menu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        function changeQty(index, change) {
+            products[index].qty = Math.max(0, products[index].qty + change);
+            document.getElementById(`qty-${index}`).textContent = products[index].qty;
+            
+            const total = products[index].qty * products[index].price;
+            document.getElementById(`total-${index}`).textContent = total.toFixed(2) + ' AZN';
+        }
+
+        function placeOrder() {
+            let orderText = 'Salam! Sifariş vermək istəyirəm:\n\n';
+            let hasOrder = false;
+            let totalAmount = 0;
+
+            products.forEach(product => {
+                if (product.qty > 0) {
+                    hasOrder = true;
+                    const itemTotal = product.qty * product.price;
+                    totalAmount += itemTotal;
+                    orderText += `${product.name} - ${product.qty} ədəd (${itemTotal.toFixed(2)} AZN)\n`;
+                }
+            });
+
+            if (!hasOrder) {
+                alert('Zəhmət olmasa məhsul seçin!');
+                return;
+            }
+
+            orderText += `\nCəmi: ${totalAmount.toFixed(2)} AZN`;
+
+            const phoneNumber = '+994519346596';
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(orderText)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Falling emojis animation
+        const emojis = ['🥐', '🧇', '🥞', '🥨'];
+        const fallingContainer = document.getElementById('fallingEmojis');
+
+        function createFallingEmoji() {
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            emoji.style.animationDelay = Math.random() * 2 + 's';
+            
+            fallingContainer.appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 8000);
+        }
+
+        // Create emojis periodically
+        setInterval(createFallingEmoji, 800);
+        
+        // Initial emojis
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFallingEmoji, i * 300);
+        }
+    </script>
+</body>
+</html>
